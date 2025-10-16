@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🕯️ Cozy Stuff LA - Handcrafted Ecommerce
 
-## Getting Started
+A beautiful, modern ecommerce website for selling handmade DIY items, built with Next.js, Firebase, and Stripe.
 
-First, run the development server:
+## 🌟 Features
 
+- 🛍️ Product catalog with Firestore database
+- 🔐 Firebase Authentication (Email/Password + Google)
+- 🛒 Shopping cart with persistence
+- 💳 Secure Stripe payments (Apple Pay + Credit Cards)
+- 📱 Fully responsive design
+- ⚡ Fast performance with Next.js 14
+- 🎨 Beautiful UI with Tailwind CSS
+
+## 🚀 Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Database:** Firebase Firestore
+- **Authentication:** Firebase Auth
+- **Payments:** Stripe
+- **Hosting:** Firebase Hosting
+- **State Management:** Zustand
+
+## 📦 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ installed
+- Firebase project created
+- Stripe account (test mode)
+
+### Installation
+
+1. Clone and install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd cozystuffla
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables:
+   - See `SETUP.md` for detailed instructions
+   - Create `.env.local` with Firebase and Stripe credentials
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Start development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+cozystuffla/
+├── src/
+│   ├── app/              # Next.js App Router pages
+│   │   ├── page.tsx      # Homepage
+│   │   ├── products/     # Product pages
+│   │   ├── cart/         # Shopping cart
+│   │   ├── account/      # User account
+│   │   └── api/          # API routes
+│   ├── components/       # React components
+│   │   ├── Navbar.tsx
+│   │   └── Footer.tsx
+│   ├── lib/              # Utilities and configs
+│   │   ├── firebase/     # Firebase setup
+│   │   └── stripe/       # Stripe setup
+│   └── types/            # TypeScript types
+├── public/               # Static assets
+└── SETUP.md             # Setup instructions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
 
-## Deploy on Vercel
+## 🎯 Development Phases
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [x] **Phase 1:** Project setup and Firebase connection
+- [ ] **Phase 2:** Authentication
+- [ ] **Phase 3:** Product catalog
+- [ ] **Phase 4:** Shopping cart
+- [ ] **Phase 5:** Stripe checkout
+- [ ] **Phase 6:** Order management
+- [ ] **Phase 7:** Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 Environment Variables
+
+Required environment variables (see `SETUP.md` for details):
+
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+STRIPE_SECRET_KEY=
+```
+
+## 🚀 Deployment
+
+Deployment to Firebase Hosting will be configured in Phase 7.
+
+## 📄 License
+
+Private project - All rights reserved
+
+## 🤝 Support
+
+For questions or issues, contact: hello@cozycraftla.com
+
+---
+
+**Built with ❤️ in Los Angeles**
