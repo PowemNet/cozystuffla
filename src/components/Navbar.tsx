@@ -2,10 +2,23 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { FiShoppingCart, FiUser, FiMenu, FiX } from 'react-icons/fi';
+import { FiShoppingCart, FiUser, FiMenu, FiX, FiLogOut } from 'react-icons/fi';
+import { useAuth } from '@/contexts/AuthContext';
+import { useRouter } from 'next/navigation';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, signOut } = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      router.push('/');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
 
   return (
     <nav className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
@@ -53,13 +66,32 @@ export default function Navbar() {
                 0
               </span>
             </Link>
-            <Link
-              href="/account"
-              className="text-gray-700 hover:text-amber-600 transition-colors p-2"
-              aria-label="Account"
-            >
-              <FiUser size={26} />
-            </Link>
+            
+            {user ? (
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/account"
+                  className="text-gray-700 hover:text-amber-600 transition-colors font-medium"
+                  aria-label="Account"
+                >
+                  {user.displayName || 'Account'}
+                </Link>
+                <button
+                  onClick={handleSignOut}
+                  className="text-gray-700 hover:text-red-600 transition-colors p-2"
+                  aria-label="Sign Out"
+                >
+                  <FiLogOut size={22} />
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="bg-amber-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-amber-700 transition-all"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -96,21 +128,46 @@ export default function Navbar() {
             >
               About
             </Link>
-            <div className="flex space-x-6 pt-5 border-t border-gray-100">
+            <div className="pt-5 border-t border-gray-100 space-y-4">
               <Link
                 href="/cart"
-                className="text-gray-700 hover:text-amber-600 transition-colors"
+                className="flex items-center gap-3 text-gray-700 hover:text-amber-600 transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <FiShoppingCart size={26} />
+                <FiShoppingCart size={24} />
+                <span>Cart</span>
               </Link>
-              <Link
-                href="/account"
-                className="text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <FiUser size={26} />
-              </Link>
+              
+              {user ? (
+                <>
+                  <Link
+                    href="/account"
+                    className="flex items-center gap-3 text-gray-700 hover:text-amber-600 transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <FiUser size={24} />
+                    <span>{user.displayName || 'Account'}</span>
+                  </Link>
+                  <button
+                    onClick={() => {
+                      handleSignOut();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex items-center gap-3 text-red-600 hover:text-red-700 transition-colors w-full text-left"
+                  >
+                    <FiLogOut size={24} />
+                    <span>Sign Out</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="block bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-all text-center"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Sign In
+                </Link>
+              )}
             </div>
           </div>
         )}
