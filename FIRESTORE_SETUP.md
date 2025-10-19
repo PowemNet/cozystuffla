@@ -38,7 +38,8 @@ service cloud.firestore {
     match /orders/{orderId} {
       allow read: if request.auth != null && 
                     resource.data.userId == request.auth.uid;
-      allow create: if request.auth != null;
+      allow create: if request.auth != null && 
+                       request.resource.data.userId == request.auth.uid;
       allow update, delete: if false;  // Orders cannot be updated or deleted
     }
   }
