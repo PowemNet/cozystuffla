@@ -2,8 +2,7 @@ import {
   collection, 
   addDoc, 
   query, 
-  where, 
-  orderBy,
+  where,
   getDocs,
   Timestamp 
 } from 'firebase/firestore';
@@ -59,17 +58,20 @@ export async function getUserOrders(userId: string): Promise<Order[]> {
   try {
     const q = query(
       ordersCollection,
-      where('userId', '==', userId),
-      orderBy('createdAt', 'desc')
+      where('userId', '==', userId)
     );
     
     const snapshot = await getDocs(q);
     
-    return snapshot.docs.map(doc => ({
+    // Convert to Order objects
+    const orders = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data(),
       createdAt: doc.data().createdAt?.toDate() || new Date(),
     })) as Order[];
+    
+    // Sort in memory by createdAt descending (newest first)
+    return orders.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   } catch (error) {
     console.error('Error getting user orders:', error);
     return [];

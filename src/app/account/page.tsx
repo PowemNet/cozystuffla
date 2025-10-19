@@ -99,22 +99,30 @@ export default function AccountPage() {
             </div>
           </div>
 
-          {/* Orders Card - Placeholder for Phase 6 */}
+          {/* Orders Card */}
           <div className="bg-white rounded-2xl shadow-lg p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <FiShoppingBag className="text-amber-600" size={28} />
-              <h2 className="text-2xl font-bold text-gray-900">Order History</h2>
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <FiShoppingBag className="text-amber-600" size={28} />
+                <h2 className="text-2xl font-bold text-gray-900">Order History</h2>
+              </div>
+              <Link
+                href="/orders"
+                className="text-amber-600 hover:text-amber-700 font-semibold transition-colors"
+              >
+                View All →
+              </Link>
             </div>
-            <div className="text-center py-12">
+            <div className="text-center py-8">
               <div className="text-6xl mb-4">📦</div>
-              <p className="text-gray-600 text-lg mb-4">
-                Order history will be available in Phase 6
+              <p className="text-gray-600 text-lg mb-6">
+                View all your past orders and track their status
               </p>
               <Link
-                href="/products"
+                href="/orders"
                 className="inline-block bg-amber-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-amber-700 transition-all"
               >
-                Start Shopping
+                View Orders
               </Link>
             </div>
           </div>

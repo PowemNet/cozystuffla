@@ -53,6 +53,14 @@ export default function Navbar() {
             >
               About
             </Link>
+            {user && (
+              <Link
+                href="/orders"
+                className="text-lg text-gray-700 hover:text-amber-600 transition-colors font-medium"
+              >
+                Orders
+              </Link>
+            )}
           </div>
 
           {/* Desktop Icons */}
@@ -132,6 +140,15 @@ export default function Navbar() {
             >
               About
             </Link>
+            {user && (
+              <Link
+                href="/orders"
+                className="block text-lg text-gray-700 hover:text-amber-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Orders
+              </Link>
+            )}
             <div className="pt-5 border-t border-gray-100 space-y-4">
               <Link
                 href="/cart"
