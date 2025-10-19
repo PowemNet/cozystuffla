@@ -5,11 +5,13 @@ import { useState } from 'react';
 import { FiShoppingCart, FiUser, FiMenu, FiX, FiLogOut } from 'react-icons/fi';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
+import { useCartStore } from '@/store/cartStore';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, signOut } = useAuth();
   const router = useRouter();
+  const itemCount = useCartStore((state) => state.getItemCount());
 
   const handleSignOut = async () => {
     try {
@@ -61,10 +63,12 @@ export default function Navbar() {
               aria-label="Shopping Cart"
             >
               <FiShoppingCart size={26} />
-              {/* Cart count badge - will be dynamic later */}
-              <span className="absolute top-0 right-0 bg-amber-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                0
-              </span>
+              {/* Cart count badge */}
+              {itemCount > 0 && (
+                <span className="absolute top-0 right-0 bg-amber-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
             </Link>
             
             {user ? (

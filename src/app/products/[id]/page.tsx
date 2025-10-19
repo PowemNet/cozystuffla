@@ -6,13 +6,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getProductById } from '@/lib/firebase/products';
 import { Product } from '@/types';
-import { FiShoppingCart, FiArrowLeft } from 'react-icons/fi';
+import { FiShoppingCart, FiArrowLeft, FiCheck } from 'react-icons/fi';
+import { useCartStore } from '@/store/cartStore';
 
 export default function ProductDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
+  const [addedToCart, setAddedToCart] = useState(false);
+  const addItem = useCartStore((state) => state.addItem);
 
   useEffect(() => {
     async function fetchProduct() {
@@ -67,8 +71,15 @@ export default function ProductDetailPage() {
   }
 
   const handleAddToCart = () => {
-    // This will be implemented in Phase 4
-    alert(`Added ${quantity} ${product.name}(s) to cart! (Cart feature coming in Phase 4)`);
+    if (!product) return;
+    
+    addItem(product, quantity);
+    setAddedToCart(true);
+    
+    // Reset the "added" state after 2 seconds
+    setTimeout(() => {
+      setAddedToCart(false);
+    }, 2000);
   };
 
   return (
@@ -159,11 +170,34 @@ export default function ProductDetailPage() {
               <button
                 onClick={handleAddToCart}
                 disabled={!product.inStock}
-                className="w-full bg-amber-600 text-white py-5 rounded-xl font-bold text-xl hover:bg-amber-700 transition-all disabled:bg-gray-300 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+                className={`w-full py-5 rounded-xl font-bold text-xl transition-all disabled:bg-gray-300 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center gap-3 ${
+                  addedToCart
+                    ? 'bg-green-600 text-white'
+                    : 'bg-amber-600 text-white hover:bg-amber-700'
+                }`}
               >
-                <FiShoppingCart size={24} />
-                {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                {addedToCart ? (
+                  <>
+                    <FiCheck size={24} />
+                    Added to Cart!
+                  </>
+                ) : (
+                  <>
+                    <FiShoppingCart size={24} />
+                    {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                  </>
+                )}
               </button>
+              
+              {/* View Cart Link */}
+              {addedToCart && (
+                <Link
+                  href="/cart"
+                  className="block text-center text-amber-600 hover:text-amber-700 font-semibold transition-colors"
+                >
+                  View Cart →
+                </Link>
+              )}
 
               {/* Note */}
               <p className="text-sm text-gray-500 italic">
